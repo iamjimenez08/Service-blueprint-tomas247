@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Blueprint · Tomás 24/7</title>
+<meta name="description" content="Service Blueprint del asistente conversacional Tomás 24/7 · Diseño del servicio · Especialización en Diseño y Creación con IA · Universidad Jorge Tadeo Lozano">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0e1014;
+  --paper:#f3eee5;
+  --paper-2:#e8e1d4;
+  --paper-3:#dcd2bf;
+  --paper-4:#cec1a8;
+  --rust:#b1361e;
+  --rust-2:#8b2a14;
+  --rust-soft:#e8c4b8;
+  --ochre:#c08a2e;
+  --ochre-soft:#ead9b3;
+  --teal:#1f4d4a;
+  --teal-2:#2d6b67;
+  --teal-soft:#bdd4d2;
+  --plum:#4a1f3a;
+  --plum-soft:#d8c5d2;
+  --muted:#6b6258;
+  --line:rgba(14,16,20,.12);
+  --line-2:rgba(14,16,20,.22);
+  --line-3:rgba(14,16,20,.35);
+  --warn:#c84e1f;
+  --good:#2d6b67;
+
+  --f-display:"Fraunces",serif;
+  --f-body:"Inter Tight",-apple-system,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+
+  --maxw:1440px;
+  --gutter:clamp(16px,3vw,56px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.55;
+  font-weight:400;
+  letter-spacing:-0.005em;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(14,16,20,.05) 1px, transparent 0);
+  background-size:3px 3px;
+  pointer-events:none;
+  z-index:1;
+  mix-blend-mode:multiply;
+  opacity:.45;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px var(--gutter);
+  background:rgba(243,238,229,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-brand{
+  font-family:var(--f-display);
+  font-weight:600;
+  font-size:17px;
+  letter-spacing:-0.02em;
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;
+  color:var(--ink);
+  transition:opacity .2s;
+}
+.nav-brand:hover{opacity:0.85}
+.nav-brand-text{
+  display:inline-flex;align-items:baseline;gap:4px;
+}
+.nav-brand-dot{
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:var(--rust);
+  box-shadow:0 0 0 3px rgba(177,54,30,.18);
+}
+.nav-author{
+  display:flex;
+  flex-direction:column;
+  padding-left:14px;
+  margin-left:6px;
+  border-left:1px solid var(--line-2);
+  line-height:1.15;
+}
+.nav-author-line{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--muted);
+  font-weight:500;
+}
+.nav-author-line:first-child{
+  color:var(--ink);
+  font-weight:600;
+}
+@media (max-width:600px){
+  .nav-author{padding-left:10px;margin-left:4px}
+  .nav-author-line{font-size:9px;letter-spacing:0.06em}
+}
+.nav-menu{display:flex;gap:4px;list-style:none}
+.nav-menu a{
+  text-decoration:none;
+  font-size:12px;
+  font-family:var(--f-mono);
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  padding:7px 11px;
+  border-radius:999px;
+  transition:background .2s,color .2s;
+  color:var(--muted);
+}
+.nav-menu a:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:880px){
+  .nav-menu{display:none}
+}
+
+/* ============ HERO ============ */
+.hero{
+  padding:120px var(--gutter) 60px;
+  max-width:var(--maxw);
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+.hero-eyebrow{
+  font-family:var(--f-mono);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--rust);
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:14px;
+}
+.hero-eyebrow::after{
+  content:"";
+  flex:1;height:1px;
+  background:linear-gradient(90deg,var(--rust),transparent);
+  max-width:240px;
+}
+.hero h1{
+  font-family:var(--f-display);
+  font-weight:400;
+  font-size:clamp(44px,7vw,108px);
+  line-height:0.95;
+  letter-spacing:-0.035em;
+  margin-bottom:30px;
+  font-variation-settings:"opsz" 144, "SOFT" 50;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--rust);
+  font-weight:300;
+}
+.hero-lead{
+  max-width:760px;
+  font-size:clamp(17px,1.7vw,22px);
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:36px;
+}
+.hero-lead strong{color:var(--rust);font-weight:600}
+
+.hero-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:24px;
+  padding:24px 0;
+  border-top:1px solid var(--line-2);
+  border-bottom:1px solid var(--line-2);
+}
+.hero-meta dt{
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.hero-meta dd{
+  font-family:var(--f-display);
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:-0.01em;
+}
+
+/* ============ SECTION SCAFFOLD ============ */
+.section{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:80px var(--gutter);
+  position:relative;
+  z-index:2;
+}
+.section-num{
+  font-family:var(--f-mono);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--rust);
+  margin-bottom:18px;
+  display:flex;align-items:center;gap:14px;
+}
+.section-num::before{
+  content:"";width:38px;height:1px;background:var(--rust);
+}
+.section h2{
+  font-family:var(--f-display);
+  font-weight:400;
+  font-size:clamp(36px,5vw,68px);
+  line-height:1.02;
+  letter-spacing:-0.03em;
+  margin-bottom:28px;
+}
+.section h2 em{font-style:italic;color:var(--rust);font-weight:300}
+.section-lead{
+  max-width:720px;
+  font-size:18px;
+  line-height:1.55;
+  color:var(--ink);
+  margin-bottom:48px;
+}
+.section-lead strong{color:var(--rust);font-weight:600}
+
+/* ============ SERVICE DEFINITION GRID ============ */
+.def-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+  margin:30px 0 50px;
+}
+.def-card{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:22px 22px 20px;
+  border-radius:6px;
+  position:relative;
+  overflow:hidden;
+}
+.def-card::before{
+  content:"";
+  position:absolute;top:0;left:0;width:4px;height:100%;
+  background:var(--accent,var(--rust));
+}
+.def-card[data-c="2"]{--accent:var(--ochre)}
+.def-card[data-c="3"]{--accent:var(--teal)}
+.def-card[data-c="4"]{--accent:var(--plum)}
+.def-card[data-c="5"]{--accent:var(--rust-2)}
+.def-card h4{
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--accent,var(--rust));
+  margin-bottom:8px;
+}
+.def-card p{
+  font-family:var(--f-display);
+  font-size:17px;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  line-height:1.3;
+}
+.def-card .sub{
+  font-family:var(--f-body);
+  font-size:13px;
+  color:var(--muted);
+  font-weight:400;
+  margin-top:8px;
+  line-height:1.4;
+}
+
+/* ============ ACTORES ============ */
+.actors-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+  margin:24px 0 40px;
+}
+.actor{
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  padding:18px 16px;
+  border-radius:6px;
+  text-align:center;
+  transition:transform .2s, border-color .2s, background .2s;
+  cursor:default;
+}
+.actor:hover{
+  transform:translateY(-3px);
+  border-color:var(--accent,var(--rust));
+  background:var(--paper);
+}
+.actor[data-t="primary"]{--accent:var(--rust)}
+.actor[data-t="secondary"]{--accent:var(--ochre)}
+.actor[data-t="tertiary"]{--accent:var(--teal)}
+.actor[data-t="ai"]{--accent:var(--plum)}
+.actor-icon{
+  width:48px;height:48px;
+  margin:0 auto 12px;
+  border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  font-family:var(--f-mono);
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:-0.02em;
+}
+.actor h5{
+  font-family:var(--f-display);
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin-bottom:4px;
+}
+.actor .role{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--accent);
+}
+.actor .desc{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:8px;
+  line-height:1.4;
+}
+
+/* ============ BLUEPRINT WRAPPER ============ */
+.blueprint-section{
+  background:var(--paper);
+  padding-bottom:40px;
+}
+.bp-toolbar{
+  max-width:var(--maxw);
+  margin:0 auto 16px;
+  padding:14px var(--gutter);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.bp-legend{
+  display:flex;flex-wrap:wrap;gap:14px;
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+.bp-legend span{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.bp-legend .dot{
+  width:10px;height:10px;border-radius:2px;display:inline-block;
+}
+.bp-controls{display:flex;gap:8px;flex-wrap:wrap}
+.bp-btn{
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  padding:8px 14px;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line-2);
+  border-radius:999px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.bp-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bp-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Actor legend */
+.actor-legend{
+  max-width:var(--maxw);
+  margin:0 auto 16px;
+  padding:14px var(--gutter);
+  background:var(--paper);
+  border:1px dashed var(--line-2);
+  border-radius:8px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+}
+.actor-legend-title{
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  font-weight:600;
+}
+.actor-legend-list{
+  display:flex;flex-wrap:wrap;gap:10px;
+  flex:1;
+}
+.actor-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:var(--f-body);
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink);
+  padding:4px 10px 4px 4px;
+  background:var(--paper-2);
+  border-radius:999px;
+  border:1px solid var(--line);
+  transition:transform .2s,border-color .2s;
+}
+.actor-chip:hover{
+  transform:translateY(-1px);
+  border-color:var(--act-color, var(--rust));
+}
+.actor-chip .who{
+  font-family:var(--f-mono);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  color:#fff;
+  background:var(--act-color, var(--rust));
+  padding:3px 6px;
+  border-radius:999px;
+  min-width:32px;
+  text-align:center;
+}
+.actor-chip[data-actor="est"]{--act-color:#b1361e}
+.actor-chip[data-actor="doc"]{--act-color:#1f4d4a}
+.actor-chip[data-actor="dec"]{--act-color:#c08a2e}
+.actor-chip[data-actor="coord"]{--act-color:#8b2a14}
+.actor-chip[data-actor="tec"]{--act-color:#4a1f3a}
+.actor-chip[data-actor="par"]{--act-color:#6b6258}
+
+/* ============ BLUEPRINT GRID ============ */
+.bp-scroll{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 var(--gutter);
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--rust) var(--paper-3);
+}
+.bp-scroll::-webkit-scrollbar{height:10px}
+.bp-scroll::-webkit-scrollbar-track{background:var(--paper-3);border-radius:5px}
+.bp-scroll::-webkit-scrollbar-thumb{background:var(--rust);border-radius:5px}
+
+.bp-grid{
+  display:grid;
+  grid-template-columns: 200px repeat(8, minmax(220px,1fr));
+  min-width:2000px;
+  background:var(--paper);
+  border:1px solid var(--line-2);
+  border-radius:8px;
+  overflow:hidden;
+}
+
+/* Phase banner row */
+.bp-phase{
+  grid-column: span 1;
+  padding:14px 16px;
+  font-family:var(--f-mono);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  font-weight:700;
+  color:#fff;
+  text-align:center;
+  border-right:1px solid rgba(255,255,255,.25);
+}
+.bp-phase:last-child{border-right:none}
+.bp-phase-label{
+  grid-column:1;
+  background:var(--ink);
+  color:var(--paper);
+  padding:14px 16px;
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  font-weight:700;
+  display:flex;align-items:center;
+}
+.bp-phase-antes{background:var(--teal);grid-column:span 3}
+.bp-phase-durante{background:var(--rust);grid-column:span 3}
+.bp-phase-despues{background:var(--plum);grid-column:span 2}
+
+/* Step column headers */
+.bp-step-label{
+  grid-column:1;
+  padding:14px 16px;
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  font-weight:600;
+  color:var(--paper);
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.18);
+  display:flex;align-items:center;
+}
+.bp-step{
+  padding:14px 14px;
+  background:var(--paper-2);
+  border-bottom:2px solid var(--ink);
+  border-right:1px solid var(--line);
+  position:relative;
+}
+.bp-step .num{
+  font-family:var(--f-mono);
+  font-size:10px;
+  font-weight:700;
+  color:var(--rust);
+  letter-spacing:0.06em;
+}
+.bp-step h6{
+  font-family:var(--f-display);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  line-height:1.2;
+  margin-top:3px;
+}
+.bp-step .moment{
+  font-family:var(--f-mono);
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+/* Row labels (sticky left col) */
+.bp-row-label{
+  grid-column:1;
+  padding:18px 14px;
+  background:var(--paper-3);
+  border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;
+  position:sticky;left:0;z-index:5;
+}
+.bp-row-label .tag{
+  font-family:var(--f-mono);
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--muted);
+}
+.bp-row-label .name{
+  font-family:var(--f-display);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  line-height:1.15;
+  margin-top:3px;
+  color:var(--ink);
+}
+.bp-row-label .name em{font-style:italic;color:var(--rust);font-weight:500}
+
+/* Cells */
+.bp-cell{
+  padding:14px 12px;
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+  background:var(--paper);
+  position:relative;
+  min-height:90px;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+  font-size:13px;
+  line-height:1.4;
+  transition:background .2s;
+}
+.bp-cell:hover{background:var(--paper-2)}
+.bp-cell strong{font-weight:600;color:var(--ink)}
+.bp-cell .ic{
+  font-family:var(--f-mono);
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  display:inline-block;
+  padding:2px 6px;
+  background:var(--paper-3);
+  border-radius:3px;
+  margin-right:4px;
+}
+
+/* Row tints */
+.row-evidence .bp-cell{background:#fbf8f1}
+.row-evidence .bp-cell:hover{background:#f6f1e3}
+.row-user .bp-cell{background:#faf6ee}
+.row-user .bp-cell:hover{background:#f3eee0}
+.row-frontstage .bp-cell{background:#fdf5f0}
+.row-frontstage .bp-cell:hover{background:#f8e8de}
+.row-backstage .bp-cell{background:#f1f5f4}
+.row-backstage .bp-cell:hover{background:#dfeae8}
+.row-support .bp-cell{background:#f1ecf0}
+.row-support .bp-cell:hover{background:#e3d9e1}
+
+/* Multi-actor cells in row-user */
+.row-user .bp-cell{
+  padding:10px 10px;
+  gap:6px;
+  min-height:140px;
+  align-items:stretch;
+  justify-content:flex-start;
+}
+.actor-act{
+  display:flex;
+  gap:7px;
+  align-items:flex-start;
+  padding:5px 7px;
+  background:rgba(255,255,255,.6);
+  border-left:2px solid var(--act-color, var(--rust));
+  border-radius:3px;
+  font-size:11.5px;
+  line-height:1.35;
+}
+.actor-act .who{
+  font-family:var(--f-mono);
+  font-size:8px;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  font-weight:700;
+  color:var(--act-color, var(--rust));
+  padding:2px 5px;
+  background:var(--act-bg, rgba(177,54,30,.08));
+  border-radius:2px;
+  white-space:nowrap;
+  flex-shrink:0;
+  align-self:flex-start;
+  min-width:32px;
+  text-align:center;
+}
+.actor-act .what{
+  flex:1;
+  color:var(--ink);
+}
+.actor-act .what strong{
+  font-weight:600;
+  color:var(--ink);
+}
+.actor-act[data-actor="est"]{--act-color:#b1361e;--act-bg:rgba(177,54,30,.1)}
+.actor-act[data-actor="doc"]{--act-color:#1f4d4a;--act-bg:rgba(31,77,74,.1)}
+.actor-act[data-actor="dec"]{--act-color:#c08a2e;--act-bg:rgba(192,138,46,.12)}
+.actor-act[data-actor="coord"]{--act-color:#8b2a14;--act-bg:rgba(139,42,20,.1)}
+.actor-act[data-actor="tec"]{--act-color:#4a1f3a;--act-bg:rgba(74,31,58,.12)}
+.actor-act[data-actor="par"]{--act-color:#6b6258;--act-bg:rgba(107,98,88,.1)}
+
+/* Separator lines (visibility, interaction, internalization) */
+.bp-line-row{
+  grid-column:1 / -1;
+  display:flex;align-items:center;
+  padding:6px 16px;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  font-weight:600;
+  gap:14px;
+}
+.bp-line-row::before, .bp-line-row::after{
+  content:"";
+  flex:1;height:1px;
+  background:repeating-linear-gradient(90deg, var(--paper) 0 6px, transparent 6px 12px);
+  opacity:.55;
+}
+.bp-line-row .line-tag{
+  font-family:var(--f-display);
+  font-style:italic;
+  font-size:13px;
+  font-weight:400;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--ochre);
+}
+
+/* Flow arrows between user actions */
+.bp-cell .arrow-right{
+  position:absolute;
+  right:-9px;top:50%;
+  transform:translateY(-50%);
+  z-index:3;
+  width:18px;height:18px;
+  background:var(--rust);
+  color:var(--paper);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+  box-shadow:0 0 0 3px var(--paper);
+}
+
+/* Connection arrows (vertical between layers) */
+.bp-cell .arrow-down{
+  position:absolute;
+  bottom:-9px;left:50%;
+  transform:translateX(-50%);
+  z-index:3;
+  color:var(--teal);
+  font-size:14px;
+  background:var(--paper);
+  border-radius:50%;
+  width:18px;height:18px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--teal-soft);
+}
+
+/* Pain points and fixes marker */
+.bp-cell.has-pain{
+  border-left:3px solid var(--warn);
+}
+.bp-cell.has-fix{
+  border-left:3px solid var(--good);
+}
+.bp-cell .pin{
+  position:absolute;
+  top:6px;right:6px;
+  width:20px;height:20px;
+  border-radius:50%;
+  background:var(--warn);
+  color:#fff;
+  font-family:var(--f-mono);
+  font-size:11px;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(200,78,31,.4);
+  transition:transform .2s;
+  z-index:4;
+  border:2px solid var(--paper);
+}
+.bp-cell .pin:hover{transform:scale(1.18)}
+.bp-cell .pin.fix{background:var(--good);box-shadow:0 2px 6px rgba(45,107,103,.4)}
+.bp-cell .pin.pin-second{right:32px}
+.bp-cell .pin.pin-third{right:58px}
+
+/* ============ FALLAS Y SOLUCIONES SECTION ============ */
+.fixes-section{
+  background:var(--paper-2);
+  padding:80px var(--gutter);
+}
+.fixes-section .inner{
+  max-width:var(--maxw);margin:0 auto;
+}
+.fixes-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:20px;
+}
+.fix-card{
+  background:var(--paper);
+  border:1px solid var(--line-2);
+  border-left:4px solid var(--warn);
+  padding:24px 22px;
+  border-radius:6px;
+  transition:transform .2s, box-shadow .2s;
+}
+.fix-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px -16px rgba(14,16,20,.25);
+}
+.fix-card .fail-id{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--warn);
+  font-weight:700;
+  margin-bottom:8px;
+}
+.fix-card .fail-id::before{
+  content:"";
+  width:22px;height:22px;
+  background:var(--warn);
+  color:#fff;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;
+  text-align:center;
+  line-height:22px;
+  font-weight:700;
+}
+.fix-card[data-n="1"] .fail-id::before{content:"1"}
+.fix-card[data-n="2"] .fail-id::before{content:"2"}
+.fix-card[data-n="3"] .fail-id::before{content:"3"}
+.fix-card[data-n="4"] .fail-id::before{content:"4"}
+.fix-card[data-n="5"] .fail-id::before{content:"5"}
+.fix-card[data-n="6"] .fail-id::before{content:"6"}
+.fix-card[data-n="7"] .fail-id::before{content:"7"}
+.fix-card[data-n="8"] .fail-id::before{content:"8"}
+
+.fix-card .fail-title{
+  font-family:var(--f-display);
+  font-size:20px;
+  font-weight:500;
+  letter-spacing:-0.015em;
+  line-height:1.25;
+  margin-bottom:14px;
+  color:var(--ink);
+}
+.fix-card .fail-where{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  margin-bottom:14px;
+  padding:4px 8px;
+  background:var(--paper-3);
+  display:inline-block;
+  border-radius:3px;
+}
+.fix-card .fail-desc{
+  font-size:14px;
+  line-height:1.55;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.fix-card .fix-block{
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.fix-card .fix-label{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--good);
+  font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.fix-card .fix-label::before{
+  content:"→";
+  font-size:14px;
+}
+.fix-card .fix-desc{
+  font-size:14px;
+  line-height:1.5;
+  color:var(--ink);
+}
+.fix-card .fix-desc strong{color:var(--good)}
+
+/* ============ AI INTEGRATION DIAGRAM ============ */
+.ai-section{padding:80px var(--gutter);max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.ai-diagram{
+  background:var(--ink);
+  color:var(--paper);
+  padding:50px 36px;
+  border-radius:12px;
+  position:relative;
+  overflow:hidden;
+}
+.ai-diagram::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(243,238,229,.07) 1px, transparent 0);
+  background-size:20px 20px;
+  pointer-events:none;
+}
+.ai-diagram h3{
+  font-family:var(--f-display);
+  font-weight:400;
+  font-style:italic;
+  font-size:32px;
+  letter-spacing:-0.02em;
+  margin-bottom:8px;
+  position:relative;z-index:2;
+}
+.ai-diagram .sub{
+  font-size:14px;color:rgba(243,238,229,.65);margin-bottom:36px;
+  position:relative;z-index:2;
+}
+.ai-stack{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+  position:relative;z-index:2;
+}
+.ai-layer{
+  background:rgba(243,238,229,.06);
+  border:1px solid rgba(243,238,229,.15);
+  padding:18px 18px;
+  border-radius:6px;
+  position:relative;
+  transition:background .2s,transform .2s;
+}
+.ai-layer:hover{
+  background:rgba(243,238,229,.1);
+  transform:translateY(-2px);
+}
+.ai-layer .lid{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--ochre);
+  margin-bottom:6px;
+}
+.ai-layer h5{
+  font-family:var(--f-display);
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin-bottom:8px;
+}
+.ai-layer p{
+  font-size:13px;line-height:1.5;color:rgba(243,238,229,.75);
+}
+.ai-layer .tools{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;
+}
+.ai-layer .tag{
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.04em;
+  padding:3px 7px;
+  background:rgba(243,238,229,.1);
+  border:1px solid rgba(243,238,229,.18);
+  color:var(--paper);
+  border-radius:3px;
+}
+
+/* ============ JOURNEY EMOTIONS ============ */
+.emo-section{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:80px var(--gutter);
+  position:relative;z-index:2;
+}
+.emo-chart{
+  background:var(--paper-2);
+  border:1px solid var(--line-2);
+  border-radius:10px;
+  padding:32px 28px;
+  margin-top:24px;
+  overflow-x:auto;
+}
+.emo-svg-wrap{min-width:880px}
+.emo-axes-label{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  fill:var(--muted);
+}
+.emo-line{
+  fill:none;stroke:var(--rust);stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.emo-area{fill:url(#emoGrad);opacity:.4}
+.emo-dot{fill:var(--rust);stroke:var(--paper);stroke-width:3}
+.emo-label{
+  font-family:var(--f-mono);
+  font-size:11px;
+  fill:var(--ink);
+  font-weight:500;
+}
+.emo-step{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  fill:var(--muted);
+}
+
+/* ============ KPI ============ */
+.kpi-section{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:60px var(--gutter) 80px;
+  position:relative;z-index:2;
+}
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.kpi{
+  padding:24px 22px;
+  border:1px solid var(--line-2);
+  background:var(--paper-2);
+  border-radius:6px;
+  position:relative;
+  overflow:hidden;
+}
+.kpi::after{
+  content:"";
+  position:absolute;right:-30px;bottom:-30px;
+  width:110px;height:110px;
+  background:radial-gradient(circle,var(--accent,var(--rust)),transparent 70%);
+  opacity:.12;
+  border-radius:50%;
+}
+.kpi[data-c="1"]{--accent:var(--rust)}
+.kpi[data-c="2"]{--accent:var(--ochre)}
+.kpi[data-c="3"]{--accent:var(--teal)}
+.kpi[data-c="4"]{--accent:var(--plum)}
+.kpi .val{
+  font-family:var(--f-display);
+  font-size:48px;
+  font-weight:500;
+  letter-spacing:-0.03em;
+  color:var(--accent,var(--rust));
+  line-height:1;
+  font-variation-settings:"opsz" 144;
+}
+.kpi .val small{font-size:22px;font-weight:400}
+.kpi .lbl{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  margin:10px 0 6px;
+}
+.kpi .desc{
+  font-size:13px;line-height:1.45;
+}
+
+/* ============ REFERENCIAS BIBLIOGRÁFICAS ============ */
+.refs-section{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:80px var(--gutter);
+  position:relative;
+  z-index:2;
+  border-top:1px solid var(--line-2);
+}
+.refs-intro{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:start;
+  margin-bottom:50px;
+}
+@media (max-width:760px){
+  .refs-intro{grid-template-columns:1fr;gap:20px}
+}
+.refs-meta{
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  padding:18px 22px;
+  background:var(--paper-2);
+  border-left:3px solid var(--ochre);
+  border-radius:0 6px 6px 0;
+  line-height:1.7;
+}
+.refs-meta strong{
+  display:block;
+  color:var(--ink);
+  font-family:var(--f-display);
+  font-size:14px;
+  font-style:italic;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  margin-bottom:8px;
+}
+.refs-cat{
+  margin-bottom:36px;
+}
+.refs-cat-title{
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--rust);
+  font-weight:700;
+  margin-bottom:18px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+}
+.refs-cat-title::before{
+  content:"";
+  width:10px;height:10px;
+  background:var(--rust);
+  border-radius:2px;
+  display:inline-block;
+  transform:rotate(45deg);
+}
+.refs-cat[data-c="2"] .refs-cat-title{color:var(--teal)}
+.refs-cat[data-c="2"] .refs-cat-title::before{background:var(--teal)}
+.refs-cat[data-c="3"] .refs-cat-title{color:var(--ochre)}
+.refs-cat[data-c="3"] .refs-cat-title::before{background:var(--ochre)}
+.refs-cat[data-c="4"] .refs-cat-title{color:var(--plum)}
+.refs-cat[data-c="4"] .refs-cat-title::before{background:var(--plum)}
+
+.refs-list{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+  gap:16px;
+}
+@media (max-width:580px){
+  .refs-list{grid-template-columns:1fr}
+}
+.ref-item{
+  padding:18px 20px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  position:relative;
+  transition:transform .2s, border-color .2s, background .2s;
+}
+.ref-item:hover{
+  transform:translateY(-2px);
+  border-color:var(--line-2);
+  background:var(--paper);
+}
+.ref-item .ref-author{
+  font-family:var(--f-display);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+  margin-bottom:6px;
+  line-height:1.3;
+}
+.ref-item .ref-year{
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:var(--rust);
+  font-weight:500;
+  letter-spacing:0.04em;
+}
+.ref-item .ref-title{
+  font-family:var(--f-body);
+  font-size:14px;
+  font-style:italic;
+  color:var(--ink);
+  margin:6px 0;
+  line-height:1.4;
+}
+.ref-item .ref-source{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.ref-item .ref-source a{
+  color:var(--teal);
+  text-decoration:none;
+  border-bottom:1px dotted var(--teal);
+}
+.ref-item .ref-source a:hover{
+  color:var(--rust);
+  border-bottom-color:var(--rust);
+}
+.ref-item .ref-tag{
+  position:absolute;
+  top:-1px;right:14px;
+  background:var(--ochre);
+  color:#fff;
+  font-family:var(--f-mono);
+  font-size:9px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  padding:3px 8px;
+  border-radius:0 0 4px 4px;
+}
+.ref-item[data-pri="core"] .ref-tag{background:var(--rust)}
+.ref-item[data-pri="ai"] .ref-tag{background:var(--plum)}
+
+/* ============ FOOTER ============ */
+.foot{
+  background:var(--ink);
+  color:var(--paper);
+  padding:50px var(--gutter) 36px;
+  margin-top:60px;
+  position:relative;z-index:2;
+}
+.foot-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:36px;
+}
+@media (max-width:760px){
+  .foot-inner{grid-template-columns:1fr;gap:24px}
+}
+.foot h6{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--ochre);
+  margin-bottom:14px;
+}
+.foot p, .foot li{
+  font-size:13px;line-height:1.55;color:rgba(243,238,229,.7);
+}
+.foot ul{list-style:none}
+.foot a{color:rgba(243,238,229,.85);text-decoration:none}
+.foot a:hover{color:var(--ochre)}
+.foot-brand{
+  font-family:var(--f-display);
+  font-size:24px;
+  letter-spacing:-0.02em;
+  margin-bottom:8px;
+}
+.foot-brand em{font-style:italic;color:var(--rust-soft)}
+.foot-bottom{
+  max-width:var(--maxw);margin:30px auto 0;
+  padding-top:20px;
+  border-top:1px solid rgba(243,238,229,.15);
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:rgba(243,238,229,.5);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
+}
+
+/* ============ INSTRUCTIONAL HINTS ============ */
+.scroll-hint{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  padding:14px 18px;
+  background:var(--ochre-soft);
+  border:1px dashed var(--ochre);
+  border-radius:6px;
+  margin:20px 0;
+}
+.scroll-hint::before{
+  content:"⟷";color:var(--rust);font-size:18px;font-weight:bold;
+}
+
+/* ============ TOOLTIP ============ */
+.tip{
+  position:relative;
+  cursor:help;
+}
+.tip:hover::after{
+  content:attr(data-tip);
+  position:absolute;
+  bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:var(--paper);
+  padding:8px 12px;
+  font-family:var(--f-body);
+  font-size:12px;
+  font-weight:400;
+  text-transform:none;
+  letter-spacing:0;
+  line-height:1.4;
+  border-radius:5px;
+  white-space:normal;
+  width:240px;
+  z-index:30;
+  box-shadow:0 8px 24px -10px rgba(14,16,20,.4);
+  pointer-events:none;
+}
+
+/* ============ MODAL ============ */
+.modal-backdrop{
+  position:fixed;inset:0;
+  background:rgba(14,16,20,.7);
+  z-index:90;
+  display:none;
+  align-items:center;justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(4px);
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:var(--paper);
+  border-radius:10px;
+  padding:32px;
+  max-width:540px;width:100%;
+  max-height:80vh;overflow-y:auto;
+  position:relative;
+  border-top:5px solid var(--rust);
+}
+.modal-close{
+  position:absolute;top:14px;right:14px;
+  width:32px;height:32px;
+  border-radius:50%;
+  background:var(--ink);
+  color:var(--paper);
+  border:none;
+  cursor:pointer;
+  font-family:var(--f-mono);
+  font-size:14px;
+}
+.modal h4{
+  font-family:var(--f-display);
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:-0.015em;
+  margin-bottom:8px;
+}
+.modal .modal-where{
+  font-family:var(--f-mono);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.modal .modal-body p{
+  font-size:14px;line-height:1.55;margin-bottom:10px;
+}
+.modal .modal-body strong{color:var(--rust)}
+.modal .modal-fix{
+  margin-top:16px;
+  padding:14px;
+  background:var(--teal-soft);
+  border-radius:6px;
+  border-left:3px solid var(--good);
+}
+.modal .modal-fix strong{color:var(--good)}
+
+/* ============ ANIMATIONS ============ */
+@media (prefers-reduced-motion: no-preference){
+  .fade-in{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .fade-in.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width:760px){
+  .section h2{font-size:36px}
+  .hero h1{font-size:54px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <a href="#top" class="nav-brand">
+    <span class="nav-brand-dot"></span>
+    <span class="nav-brand-text">Tomás <em style="font-style:italic;color:var(--rust);font-weight:400">24/7</em></span>
+    <span class="nav-author">
+      <span class="nav-author-line">Felix Enrique</span>
+      <span class="nav-author-line">Parra Jimenez</span>
+    </span>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#definicion">01 Definición</a></li>
+    <li><a href="#actores">02 Actores</a></li>
+    <li><a href="#blueprint">03 Blueprint</a></li>
+    <li><a href="#fallas">04 Fallas</a></li>
+    <li><a href="#ia">05 IA</a></li>
+    <li><a href="#kpi">06 KPI</a></li>
+    <li><a href="#referencias">07 Refs</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-eyebrow">Unidad 02 · Trabajo final · Design Service</div>
+  <h1>Diseñar<br>el <em>servicio.</em></h1>
+  <p class="hero-lead">
+    <strong>Service Blueprint</strong> de Tomás 24/7 · el asistente conversacional de IA que acompaña al estudiante de Diseño Gráfico de la Universidad Santo Tomás sin sustituir su pensamiento. Aquí se mapea, paso a paso, qué hace el usuario, qué ve, qué no ve, y qué tecnología hace posible que todo funcione.
+  </p>
+
+  <dl class="hero-meta">
+    <div><dt>Autor</dt><dd>Felix Enrique Parra Jimenez</dd></div>
+    <div><dt>Programa</dt><dd>Esp. Diseño y Creación con IA · UTadeo</dd></div>
+    <div><dt>Caso aplicado</dt><dd>Facultad Diseño Gráfico Santoto · Bogotá</dd></div>
+    <div><dt>Año</dt><dd>2026</dd></div>
+  </dl>
+</header>
+
+<!-- ============ 01 DEFINICIÓN ============ -->
+<section class="section" id="definicion">
+  <div class="section-num">01 · Definición del servicio</div>
+  <h2>¿Qué <em>servicio</em> estamos mapeando?</h2>
+  <p class="section-lead">
+    Antes de dibujar el blueprint, fijamos los cinco anclajes que Shostack (1984) considera prerequisito de todo diseño de servicio. Sin esta claridad, el mapa se vuelve una decoración.
+  </p>
+
+  <div class="def-grid">
+    <div class="def-card" data-c="1">
+      <h4>01 · Servicio</h4>
+      <p>Acompañamiento socrático 24/7 con IA para el estudiante de Diseño Gráfico.</p>
+      <div class="sub">Capa pedagógica institucional sobre la IA generativa, entrenada con la voz del docente titular.</div>
+    </div>
+    <div class="def-card" data-c="2">
+      <h4>02 · Propuesta de valor</h4>
+      <p>"Inicia tú, acompañamos nosotros."</p>
+      <div class="sub">Nunca entrega trabajos resueltos; devuelve preguntas que ayudan al estudiante a construir su propia respuesta.</div>
+    </div>
+    <div class="def-card" data-c="3">
+      <h4>03 · Objetivo del blueprint</h4>
+      <p>Diseñar el servicio antes de implementarlo.</p>
+      <div class="sub">Detectar fallas operativas, garantizar coherencia pedagógica y orquestar cada punto de contacto con el estudiante.</div>
+    </div>
+    <div class="def-card" data-c="4">
+      <h4>04 · Alcance</h4>
+      <p>Una asignatura piloto · un semestre · 25-30 estudiantes.</p>
+      <div class="sub">Service journey completo: desde el momento "tengo una duda" hasta "el docente revisa la bitácora del semestre".</div>
+    </div>
+    <div class="def-card" data-c="5">
+      <h4>05 · Promesa</h4>
+      <p>Aprender, no copiar.</p>
+      <div class="sub">El servicio gana cuando el estudiante <em>construye</em> su respuesta. Si Tomás se la entrega, el servicio falla.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ACTORES ============ -->
+<section class="section" id="actores">
+  <div class="section-num">02 · Actores involucrados</div>
+  <h2>¿Quién <em>participa</em> en el servicio?</h2>
+  <p class="section-lead">
+    El servicio se sostiene sobre <strong>siete actores</strong> con roles distintos y responsabilidades cruzadas. La IA es un actor más, no un sustituto de los humanos: opera dentro de un sistema social institucional.
+  </p>
+
+  <div class="actors-grid">
+    <div class="actor" data-t="primary">
+      <div class="actor-icon">E</div>
+      <h5>Estudiante</h5>
+      <div class="role">Actor primario</div>
+      <div class="desc">Usuario final del servicio. Plantea dudas, recibe preguntas socráticas, construye respuestas.</div>
+    </div>
+    <div class="actor" data-t="primary">
+      <div class="actor-icon">D</div>
+      <h5>Docente titular</h5>
+      <div class="role">Actor primario</div>
+      <div class="desc">Co-creador del corpus de entrenamiento. Revisa la bitácora docente. Valida el tono pedagógico.</div>
+    </div>
+    <div class="actor" data-t="ai">
+      <div class="actor-icon">IA</div>
+      <h5>Tomás 24/7</h5>
+      <div class="role">Sistema IA</div>
+      <div class="desc">Asistente conversacional. Aplica el system prompt socrático y consulta el RAG del docente.</div>
+    </div>
+    <div class="actor" data-t="secondary">
+      <div class="actor-icon">DC</div>
+      <h5>Decano de Facultad</h5>
+      <div class="role">Actor secundario</div>
+      <div class="desc">Aprueba el piloto. Garantiza recursos institucionales. Avala públicamente la iniciativa.</div>
+    </div>
+    <div class="actor" data-t="secondary">
+      <div class="actor-icon">CA</div>
+      <h5>Coordinación académica</h5>
+      <div class="role">Actor secundario</div>
+      <div class="desc">Articula con el syllabus, gestiona consentimientos informados y matrícula del piloto.</div>
+    </div>
+    <div class="actor" data-t="tertiary">
+      <div class="actor-icon">TE</div>
+      <h5>Equipo TecEdu / TI</h5>
+      <div class="role">Soporte interno</div>
+      <div class="desc">Despliega infraestructura, gestiona credenciales, monitorea logs y costos de API.</div>
+    </div>
+    <div class="actor" data-t="tertiary">
+      <div class="actor-icon">P</div>
+      <h5>Pares estudiantes</h5>
+      <div class="role">Actor indirecto</div>
+      <div class="desc">Comparten experiencias en clase; presión social que influye en la adopción o evasión del servicio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 BLUEPRINT ============ -->
+<section class="blueprint-section" id="blueprint">
+  <div class="section" style="padding-bottom:30px">
+    <div class="section-num">03 · Service Blueprint</div>
+    <h2>El <em>mapa</em> completo del servicio.</h2>
+    <p class="section-lead">
+      Estructurado en <strong>tres fases temporales</strong> (Antes · Durante · Después) y <strong>cinco capas</strong> de servicio (evidencia, usuario, frontstage, backstage, soporte). Las <strong>líneas de separación</strong> son tres: interacción, visibilidad e internalización, tal como las propone Shostack (1984). Los <strong>pines numerados</strong> señalan fallas críticas · haz clic para ver el detalle y la solución propuesta.
+    </p>
+
+    <div class="scroll-hint">
+      Desplázate horizontalmente para recorrer el blueprint · pasa el cursor sobre los pines numerados para ver fallas y soluciones
+    </div>
+
+    <div class="bp-toolbar">
+      <div class="bp-legend">
+        <span><span class="dot" style="background:var(--teal)"></span>Fase ANTES</span>
+        <span><span class="dot" style="background:var(--rust)"></span>Fase DURANTE</span>
+        <span><span class="dot" style="background:var(--plum)"></span>Fase DESPUÉS</span>
+        <span><span class="dot" style="background:var(--warn)"></span>Falla detectada</span>
+        <span><span class="dot" style="background:var(--good)"></span>Solución propuesta</span>
+      </div>
+      <div class="bp-controls">
+        <button class="bp-btn" data-filter="all">Todo</button>
+        <button class="bp-btn" data-filter="user">Solo usuario</button>
+        <button class="bp-btn" data-filter="back">Solo backstage</button>
+        <button class="bp-btn" data-filter="fails">Solo fallas</button>
+      </div>
+    </div>
+
+    <div class="actor-legend">
+      <div class="actor-legend-title">Códigos de actor en la capa de acciones:</div>
+      <div class="actor-legend-list">
+        <span class="actor-chip" data-actor="est"><span class="who">EST</span> Estudiante</span>
+        <span class="actor-chip" data-actor="doc"><span class="who">DOC</span> Docente titular</span>
+        <span class="actor-chip" data-actor="dec"><span class="who">DEC</span> Decano de Facultad</span>
+        <span class="actor-chip" data-actor="coord"><span class="who">CRD</span> Coordinación académica</span>
+        <span class="actor-chip" data-actor="tec"><span class="who">TEC</span> TecEdu / TI</span>
+        <span class="actor-chip" data-actor="par"><span class="who">PAR</span> Pares estudiantes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bp-scroll">
+    <div class="bp-grid" id="bpGrid">
+
+      <!-- ROW: PHASE BANNER -->
+      <div class="bp-phase-label">Fase temporal</div>
+      <div class="bp-phase bp-phase-antes">⟵ Antes (1-3): descubrir, acceder, plantear</div>
+      <div class="bp-phase bp-phase-durante">⟵ Durante (4-6): dialogar, construir, cerrar</div>
+      <div class="bp-phase bp-phase-despues">⟵ Después (7-8): evidenciar, evaluar</div>
+
+      <!-- ROW: STEP HEADERS -->
+      <div class="bp-step-label">Etapa / Touchpoint</div>
+      <div class="bp-step"><div class="num">01</div><h6>Descubrimiento</h6><div class="moment">Días antes · clase, syllabus, pares</div></div>
+      <div class="bp-step"><div class="num">02</div><h6>Acceso y onboarding</h6><div class="moment">Día 1 · login con credenciales USTA</div></div>
+      <div class="bp-step"><div class="num">03</div><h6>Planteamiento de la duda</h6><div class="moment">Cualquier hora · estudiante escribe</div></div>
+      <div class="bp-step"><div class="num">04</div><h6>Diálogo socrático</h6><div class="moment">Tomás responde con preguntas</div></div>
+      <div class="bp-step"><div class="num">05</div><h6>Construcción de la respuesta</h6><div class="moment">El estudiante razona y justifica</div></div>
+      <div class="bp-step"><div class="num">06</div><h6>Cierre metacognitivo</h6><div class="moment">Mini-bitácora obligatoria</div></div>
+      <div class="bp-step"><div class="num">07</div><h6>Seguimiento docente</h6><div class="moment">Dashboard agregado / anónimo</div></div>
+      <div class="bp-step"><div class="num">08</div><h6>Evidencia y evaluación</h6><div class="moment">Cierre de semestre · feedback</div></div>
+
+      <!-- ============ ROW 1: EVIDENCIA FÍSICA ============ -->
+      <div class="bp-row-label row-evidence">
+        <span class="tag">Capa 0</span>
+        <span class="name">Evidencia física <em>y canales</em></span>
+      </div>
+      <div class="bp-cell row-evidence">
+        Afiche en cartelera<br>
+        <span class="ic">Físico</span><br>
+        Mención en syllabus impreso · charla del docente al inicio del semestre.
+      </div>
+      <div class="bp-cell row-evidence">
+        Página de bienvenida<br>
+        <span class="ic">Web</span><br>
+        Logo Tomás 24/7 · video del docente explicando el principio "Inicia tú".
+      </div>
+      <div class="bp-cell row-evidence">
+        Interfaz tipo chat<br>
+        <span class="ic">Web responsiva</span><br>
+        Caja de texto, historial, indicador "Tomás está pensando…".
+      </div>
+      <div class="bp-cell row-evidence">
+        Burbujas conversacionales<br>
+        <span class="ic">UI</span><br>
+        Indicador de escritura · timestamps · botón "guardar conversación".
+      </div>
+      <div class="bp-cell row-evidence">
+        Espacio de borrador<br>
+        <span class="ic">UI</span><br>
+        Panel lateral donde el estudiante puede tomar notas mientras dialoga.
+      </div>
+      <div class="bp-cell row-evidence">
+        Formulario bitácora<br>
+        <span class="ic">UI</span><br>
+        Tres preguntas obligatorias antes de salir de la sesión.
+      </div>
+      <div class="bp-cell row-evidence">
+        Dashboard docente<br>
+        <span class="ic">Web · docente</span><br>
+        Vista agregada anónima · alertas pedagógicas · tendencias.
+      </div>
+      <div class="bp-cell row-evidence">
+        Reporte final<br>
+        <span class="ic">PDF · web</span><br>
+        Informe trimestral con métricas y conversaciones destacadas.
+      </div>
+
+      <!-- LINE: INTERACCIÓN -->
+      <div class="bp-line-row">
+        <span class="line-tag">Línea de interacción</span>
+        <span>Aquí ocurre el contacto directo del estudiante con el servicio</span>
+      </div>
+
+      <!-- ============ ROW 2: ACCIONES DE LOS ACTORES ============ -->
+      <div class="bp-row-label row-user">
+        <span class="tag">Capa 1 · Frontstage</span>
+        <span class="name">Acciones de los <em>actores</em><br>(estudiante + 5 roles)</span>
+      </div>
+
+      <!-- 01 Descubrimiento -->
+      <div class="bp-cell row-user has-pain">
+        <span class="pin" data-fail="1">!</span>
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Se entera</strong> de Tomás por el syllabus, una clase o un par.</span>
+        </div>
+        <div class="actor-act" data-actor="doc">
+          <span class="who">DOC</span>
+          <span class="what"><strong>Anuncia</strong> el servicio en la primera clase del semestre.</span>
+        </div>
+        <div class="actor-act" data-actor="coord">
+          <span class="who">CRD</span>
+          <span class="what"><strong>Distribuye</strong> material de campaña y syllabus actualizado.</span>
+        </div>
+        <div class="actor-act" data-actor="par">
+          <span class="who">PAR</span>
+          <span class="what"><strong>Comenta</strong> el piloto en WhatsApp de la cohorte.</span>
+        </div>
+      </div>
+
+      <!-- 02 Acceso y onboarding -->
+      <div class="bp-cell row-user has-pain">
+        <span class="pin" data-fail="5">!</span>
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Ingresa</strong> a tomas247.usta.edu.co con su correo institucional y firma consentimiento.</span>
+        </div>
+        <div class="actor-act" data-actor="tec">
+          <span class="who">TEC</span>
+          <span class="what"><strong>Provisiona</strong> cuentas y monitorea el SSO en tiempo real.</span>
+        </div>
+        <div class="actor-act" data-actor="coord">
+          <span class="who">CRD</span>
+          <span class="what"><strong>Verifica</strong> matrícula de la cohorte piloto contra el SAC.</span>
+        </div>
+        <div class="actor-act" data-actor="dec">
+          <span class="who">DEC</span>
+          <span class="what"><strong>Avala</strong> formalmente el inicio del piloto.</span>
+        </div>
+      </div>
+
+      <!-- 03 Planteamiento -->
+      <div class="bp-cell row-user has-pain">
+        <span class="pin" data-fail="2">!</span>
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Escribe</strong> su duda libremente; a veces pide "haz esto por mí".</span>
+        </div>
+        <div class="actor-act" data-actor="doc">
+          <span class="who">DOC</span>
+          <span class="what"><strong>Define</strong> previamente los temas críticos del syllabus que activarán RAG.</span>
+        </div>
+        <div class="actor-act" data-actor="tec">
+          <span class="who">TEC</span>
+          <span class="what"><strong>Mantiene</strong> uptime del frontend y la API de IA.</span>
+        </div>
+      </div>
+
+      <!-- 04 Diálogo socrático -->
+      <div class="bp-cell row-user">
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Lee</strong> las preguntas socráticas, reflexiona y responde.</span>
+        </div>
+        <div class="actor-act" data-actor="doc">
+          <span class="who">DOC</span>
+          <span class="what"><strong>Revisa</strong> 3 diálogos aleatorios anonimizados a la semana.</span>
+        </div>
+        <div class="actor-act" data-actor="tec">
+          <span class="who">TEC</span>
+          <span class="what"><strong>Vigila</strong> latencia y consumo de tokens en dashboard interno.</span>
+        </div>
+      </div>
+
+      <!-- 05 Construcción de respuesta -->
+      <div class="bp-cell row-user has-pain">
+        <span class="pin" data-fail="3">!</span>
+        <span class="pin pin-second" data-fail="6">!</span>
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Construye</strong> su razonamiento; itera 2-5 veces con Tomás.</span>
+        </div>
+        <div class="actor-act" data-actor="par">
+          <span class="who">PAR</span>
+          <span class="what"><strong>Discute</strong> en clase posterior los aha-moments con compañeros.</span>
+        </div>
+        <div class="actor-act" data-actor="doc">
+          <span class="who">DOC</span>
+          <span class="what"><strong>Detecta</strong> alucinaciones o desviaciones del corpus y reporta a TecEdu.</span>
+        </div>
+      </div>
+
+      <!-- 06 Cierre metacognitivo -->
+      <div class="bp-cell row-user has-pain">
+        <span class="pin" data-fail="4">!</span>
+        <span class="pin pin-second" data-fail="8">!</span>
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Llena</strong> mini-bitácora: ¿qué creía? ¿qué cambió? ¿qué sigue?</span>
+        </div>
+        <div class="actor-act" data-actor="tec">
+          <span class="who">TEC</span>
+          <span class="what"><strong>Anonimiza</strong> bitácoras antes de almacenarlas.</span>
+        </div>
+      </div>
+
+      <!-- 07 Seguimiento docente -->
+      <div class="bp-cell row-user">
+        <div class="actor-act" data-actor="doc">
+          <span class="who">DOC</span>
+          <span class="what"><strong>Revisa</strong> dashboard semanal y ajusta la siguiente clase.</span>
+        </div>
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Recibe</strong> retroalimentación basada en patrones agregados.</span>
+        </div>
+        <div class="actor-act" data-actor="coord">
+          <span class="who">CRD</span>
+          <span class="what"><strong>Articula</strong> hallazgos con otras asignaturas del programa.</span>
+        </div>
+        <div class="actor-act" data-actor="dec">
+          <span class="who">DEC</span>
+          <span class="what"><strong>Recibe</strong> reporte mensual ejecutivo del piloto.</span>
+        </div>
+      </div>
+
+      <!-- 08 Evidencia y evaluación -->
+      <div class="bp-cell row-user">
+        <div class="actor-act" data-actor="est">
+          <span class="who">EST</span>
+          <span class="what"><strong>Evalúa</strong> el servicio en encuesta anónima de cierre.</span>
+        </div>
+        <div class="actor-act" data-actor="doc">
+          <span class="who">DOC</span>
+          <span class="what"><strong>Documenta</strong> casos pedagógicos exitosos para iterar el corpus.</span>
+        </div>
+        <div class="actor-act" data-actor="coord">
+          <span class="who">CRD</span>
+          <span class="what"><strong>Compila</strong> el informe de cierre del semestre piloto.</span>
+        </div>
+        <div class="actor-act" data-actor="dec">
+          <span class="who">DEC</span>
+          <span class="what"><strong>Decide</strong> escalar, ajustar o terminar el piloto.</span>
+        </div>
+        <div class="actor-act" data-actor="tec">
+          <span class="who">TEC</span>
+          <span class="what"><strong>Entrega</strong> métricas técnicas y costos del semestre.</span>
+        </div>
+      </div>
+
+      <!-- LINE: VISIBILIDAD -->
+      <div class="bp-line-row">
+        <span class="line-tag">Línea de visibilidad</span>
+        <span>Arriba lo ve el usuario · abajo es invisible para él</span>
+      </div>
+
+      <!-- ============ ROW 3: FRONTSTAGE (interacciones visibles) ============ -->
+      <div class="bp-row-label row-frontstage">
+        <span class="tag">Capa 2 · Frontstage</span>
+        <span class="name">Interacciones <em>visibles</em><br>(sistemas + personas)</span>
+      </div>
+      <div class="bp-cell row-frontstage">
+        <strong>Docente titular</strong> presenta el servicio · pares lo recomiendan en grupos de WhatsApp.
+        <span class="ic">Presencial</span>
+      </div>
+      <div class="bp-cell row-frontstage has-pain">
+        <strong>SSO USTA</strong> autentica al estudiante · tour interactivo de 30 segundos.
+        <span class="pin" data-fail="5">!</span>
+      </div>
+      <div class="bp-cell row-frontstage">
+        <strong>Interfaz web</strong> recibe el mensaje · Tomás muestra indicador "pensando…".
+        <span class="ic">Digital automatizada</span>
+      </div>
+      <div class="bp-cell row-frontstage">
+        <strong>Tomás 24/7 (IA)</strong> formula 1-3 preguntas socráticas basadas en el syllabus.
+        <span class="ic">Conversacional</span>
+        <span class="arrow-down">↓</span>
+      </div>
+      <div class="bp-cell row-frontstage has-pain">
+        <strong>Tomás</strong> reformula, profundiza o redirige si el estudiante intenta evadir.
+        <span class="pin" data-fail="6">!</span>
+      </div>
+      <div class="bp-cell row-frontstage">
+        <strong>Tomás</strong> propone tres prompts de cierre · texto largo permitido y guardado anónimamente.
+        <span class="ic">Conversacional</span>
+      </div>
+      <div class="bp-cell row-frontstage">
+        <strong>Docente</strong> revisa dashboard semanalmente · ajusta clase a patrones detectados.
+        <span class="ic">Presencial + digital</span>
+      </div>
+      <div class="bp-cell row-frontstage">
+        <strong>Coordinación</strong> entrega informe al decano · estudiantes contestan encuesta.
+        <span class="ic">Mixto</span>
+      </div>
+
+      <!-- ============ ROW 4: BACKSTAGE ============ -->
+      <div class="bp-row-label row-backstage">
+        <span class="tag">Capa 3 · Backstage</span>
+        <span class="name">Procesos <em>internos</em><br>(invisibles)</span>
+      </div>
+      <div class="bp-cell row-backstage">
+        Equipo TecEdu produce material de campaña · coordinación valida mensaje con docente.
+      </div>
+      <div class="bp-cell row-backstage has-pain">
+        TecEdu provisiona cuentas · valida lista de estudiantes piloto contra el SAC USTA.
+        <span class="pin" data-fail="7">!</span>
+      </div>
+      <div class="bp-cell row-backstage">
+        Sistema clasifica intención del mensaje · revisa políticas de contenido sensible.
+      </div>
+      <div class="bp-cell row-backstage">
+        RAG consulta corpus del docente (syllabus, lecturas, ejercicios) y construye contexto socrático.
+        <span class="arrow-down">↓</span>
+      </div>
+      <div class="bp-cell row-backstage">
+        Capa de evaluación verifica que la respuesta cumpla el principio "no entregar trabajos resueltos".
+      </div>
+      <div class="bp-cell row-backstage has-pain">
+        Sistema anonimiza la bitácora · agrega contenido al dataset de aprendizaje del modelo.
+        <span class="pin" data-fail="8">!</span>
+      </div>
+      <div class="bp-cell row-backstage">
+        Pipeline ETL agrega métricas · genera visualizaciones · envía alertas pedagógicas al docente.
+      </div>
+      <div class="bp-cell row-backstage">
+        TecEdu compila reporte · investigación pedagógica analiza casos cualitativos.
+      </div>
+
+      <!-- LINE: INTERNALIZACIÓN -->
+      <div class="bp-line-row">
+        <span class="line-tag">Línea de internalización</span>
+        <span>Arriba personas del servicio · abajo tecnología y proveedores</span>
+      </div>
+
+      <!-- ============ ROW 5: SISTEMAS DE SOPORTE ============ -->
+      <div class="bp-row-label row-support">
+        <span class="tag">Capa 4 · Soporte</span>
+        <span class="name">Sistemas, <em>tecnología</em><br>e infraestructura</span>
+      </div>
+      <div class="bp-cell row-support">
+        Sitio público estático · plantillas de comunicación · plantilla de syllabus actualizada.
+      </div>
+      <div class="bp-cell row-support">
+        SSO USTA · base de datos de matrícula · Auth0 / Keycloak · gestor de consentimientos.
+      </div>
+      <div class="bp-cell row-support">
+        Frontend web · API Gateway · clasificador de intención · capa de moderación.
+      </div>
+      <div class="bp-cell row-support">
+        API de Claude (Anthropic) · vector store · RAG con corpus docente · system prompt socrático.
+      </div>
+      <div class="bp-cell row-support">
+        Reglas de validación pedagógica · logs cifrados · base de datos PostgreSQL.
+      </div>
+      <div class="bp-cell row-support">
+        Servicio de bitácoras · ETL nocturno · anonimizador (hashing pseudónimo).
+      </div>
+      <div class="bp-cell row-support">
+        Metabase · Looker Studio · pipeline analítico · alertas vía correo institucional.
+      </div>
+      <div class="bp-cell row-support">
+        Plantilla de informe · encuesta institucional · sistema de evaluación docente USTA.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 FALLAS Y SOLUCIONES ============ -->
+<section class="fixes-section" id="fallas">
+  <div class="inner">
+    <div class="section-num">04 · Fallas críticas y soluciones</div>
+    <h2 style="font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-0.03em;margin-bottom:28px">
+      Donde el servicio <em style="font-style:italic;color:var(--rust);font-weight:300">puede fallar.</em>
+    </h2>
+    <p class="section-lead">
+      Shostack (1984) advierte: un blueprint sin <strong>fail points</strong> identificados es un mapa decorativo. Estos son los <strong>ocho puntos críticos</strong> donde el servicio Tomás 24/7 corre riesgo de fallar y la solución para cada uno.
+    </p>
+
+    <div class="fixes-grid">
+
+      <div class="fix-card" data-n="1">
+        <div class="fail-id">Falla F1 · Etapa 01</div>
+        <div class="fail-where">Acción del usuario · Descubrimiento</div>
+        <h4 class="fail-title">El estudiante nunca se entera del servicio.</h4>
+        <p class="fail-desc">El docente menciona Tomás una vez al inicio del semestre y queda olvidado. Resultado: baja adopción y el estudiante sigue usando ChatGPT abierto.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc"><strong>Campaña de lanzamiento</strong> coordinada con Coordinación Académica: afiches en cartelera, mención obligatoria en syllabus, video del docente en la plataforma USTA, post en redes de la Facultad y testimonio de un par estudiante piloto en la segunda semana.</div>
+        </div>
+      </div>
+
+      <div class="fix-card" data-n="2">
+        <div class="fail-id">Falla F2 · Etapa 03</div>
+        <div class="fail-where">Acción del usuario · Planteamiento de duda</div>
+        <h4 class="fail-title">El estudiante intenta usar Tomás como ChatGPT.</h4>
+        <p class="fail-desc">"Haz la pieza editorial por mí, son tres niveles." El estudiante pide entregables hechos en vez de acompañamiento. Si Tomás cede una sola vez, se rompe la propuesta de valor.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc"><strong>System prompt socrático no negociable</strong> + capa de validación pedagógica que detecta peticiones de "hazlo por mí" y las reformula en preguntas. Mensaje explícito al usuario: <em>"No te lo voy a entregar, pero voy a acompañarte a construirlo."</em></div>
+        </div>
+      </div>
+
+      <div class="fix-card" data-n="3">
+        <div class="fail-id">Falla F3 · Etapa 05</div>
+        <div class="fail-where">Acción del usuario · Construcción de respuesta</div>
+        <h4 class="fail-title">El estudiante abandona a la tercera pregunta.</h4>
+        <p class="fail-desc">El diálogo socrático exige esfuerzo. Si Tomás pregunta de más o no reconoce avances, el estudiante cierra la pestaña y vuelve a ChatGPT.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc"><strong>Calibración del tono</strong> mediante análisis A/B con la primera cohorte piloto: máximo 3 preguntas seguidas, refuerzo positivo cuando el estudiante avanza, opción "necesito un ejemplo" que ofrece referencia sin resolver, y modo "pista" tras 5 minutos de silencio.</div>
+        </div>
+      </div>
+
+      <div class="fix-card" data-n="4">
+        <div class="fail-id">Falla F4 · Etapa 06</div>
+        <div class="fail-where">Acción del usuario · Cierre metacognitivo</div>
+        <h4 class="fail-title">La bitácora se llena con copia-pega o "ok".</h4>
+        <p class="fail-desc">Si la bitácora es percibida como burocracia académica, los estudiantes responden sin reflexionar. La capa metacognitiva · la más importante pedagógicamente · pierde valor.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc">Bitácora <strong>contextual y conversacional</strong>: Tomás cita un fragmento concreto del diálogo y pregunta sobre él ("hace 4 mensajes dijiste X · ¿lo sigues pensando igual?"). Validación mínima de longitud, pero énfasis en cualitativo: una respuesta de 2 líneas reflexiva supera a 10 líneas vacías.</div>
+        </div>
+      </div>
+
+      <div class="fix-card" data-n="5">
+        <div class="fail-id">Falla F5 · Etapa 02</div>
+        <div class="fail-where">Frontstage · Onboarding</div>
+        <h4 class="fail-title">SSO falla o el estudiante no aparece en lista.</h4>
+        <p class="fail-desc">La lista de estudiantes piloto está desactualizada frente al SAC USTA. El estudiante intenta acceder, recibe error, abandona. Esto pasa especialmente en estudiantes que entran tarde al semestre.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc"><strong>Sincronización diaria automática</strong> con SAC USTA + canal de respaldo: si el SSO falla, el estudiante recibe un enlace de invitación temporal por correo institucional dentro de 4 horas, generado automáticamente por TecEdu vía formulario de error.</div>
+        </div>
+      </div>
+
+      <div class="fix-card" data-n="6">
+        <div class="fail-id">Falla F6 · Etapa 05</div>
+        <div class="fail-where">Frontstage · Diálogo socrático</div>
+        <h4 class="fail-title">Tomás alucina o cita material que no es del docente.</h4>
+        <p class="fail-desc">La IA generativa puede inventar referencias o desviarse del corpus pedagógico. En diseño gráfico esto puede llevar a recomendar grillas, autores o teorías que el docente no enseñó.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc"><strong>RAG estricto</strong> sobre el corpus del docente con citación obligatoria de fuente, + frase honesta cuando no hay respaldo: <em>"Esto no está en tu syllabus, pero te dejo la intuición y te pido que lo valides con tu docente."</em> Revisión humana de 20 diálogos aleatorios por semana.</div>
+        </div>
+      </div>
+
+      <div class="fix-card" data-n="7">
+        <div class="fail-id">Falla F7 · Etapa 02</div>
+        <div class="fail-where">Backstage · Provisionamiento</div>
+        <h4 class="fail-title">Los datos del estudiante terminan en proveedor externo.</h4>
+        <p class="fail-desc">Habeas Data (Ley 1581/2012 Colombia) y políticas USTA exigen control sobre dónde viven los datos. Si la API de IA conserva los logs, hay riesgo legal y reputacional.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc"><strong>Contrato Zero Data Retention</strong> con el proveedor de IA + anonimización antes de envío + servidor relay institucional + consentimiento informado firmado en onboarding. Auditoría externa anual de gobernanza de datos.</div>
+        </div>
+      </div>
+
+      <div class="fix-card" data-n="8">
+        <div class="fail-id">Falla F8 · Etapa 06</div>
+        <div class="fail-where">Backstage · Bitácoras</div>
+        <h4 class="fail-title">El dashboard se siente "vigilancia" al estudiante.</h4>
+        <p class="fail-desc">Si el estudiante percibe que el docente lee sus conversaciones literalmente, deja de usar el servicio o se autocensura. La hipótesis socrática deja de poder probarse.</p>
+        <div class="fix-block">
+          <div class="fix-label">Solución</div>
+          <div class="fix-desc"><strong>Dashboard agregado por defecto</strong> (sin nombres, sin conversaciones literales): solo tendencias, temas más consultados, momentos de aha. Los logs detallados están cifrados y solo se acceden previa autorización explícita del estudiante para un caso pedagógico puntual.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 IA INTEGRATION ============ -->
+<section class="ai-section" id="ia">
+  <div class="section-num">05 · Integración con la inteligencia artificial</div>
+  <h2 style="font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-0.03em;margin-bottom:28px">
+    Cómo la IA <em style="font-style:italic;color:var(--rust);font-weight:300">activa cada capa</em> del servicio.
+  </h2>
+  <p class="section-lead" style="margin-bottom:36px">
+    La IA no es un actor que se añade al final atraviesa cinco capas técnicas que se activan en distintas etapas del blueprint. Aquí se explica qué hace cada capa, qué herramientas concretas la implementan y dónde se conecta con el journey del estudiante.
+  </p>
+
+  <div class="ai-diagram">
+    <h3>Stack de IA al servicio del aprendizaje</h3>
+    <p class="sub">Cinco capas, una sola promesa: acompañar sin sustituir.</p>
+
+    <div class="ai-stack">
+
+      <div class="ai-layer">
+        <div class="lid">Capa 1 · Conversacional</div>
+        <h5>Motor LLM</h5>
+        <p>Genera las preguntas socráticas. Recibe el mensaje del estudiante y devuelve respuesta calibrada con el system prompt institucional.</p>
+        <div class="tools">
+          <span class="tag">Claude API</span>
+          <span class="tag">Anthropic SDK</span>
+          <span class="tag">Streaming</span>
+        </div>
+      </div>
+
+      <div class="ai-layer">
+        <div class="lid">Capa 2 · Recuperación</div>
+        <h5>RAG del corpus docente</h5>
+        <p>Indexa syllabus, lecturas y ejercicios del docente. Recupera fragmentos relevantes para fundamentar cada respuesta en el contenido enseñado.</p>
+        <div class="tools">
+          <span class="tag">Vector DB</span>
+          <span class="tag">Claude Projects</span>
+          <span class="tag">Embeddings</span>
+        </div>
+      </div>
+
+      <div class="ai-layer">
+        <div class="lid">Capa 3 · Comprensión</div>
+        <h5>NLP &amp; sentiment</h5>
+        <p>Clasifica intención (duda real vs evasión), detecta frustración, identifica momentos de aha. Insumo para el dashboard pedagógico.</p>
+        <div class="tools">
+          <span class="tag">Análisis sentimiento</span>
+          <span class="tag">Clasificación intención</span>
+        </div>
+      </div>
+
+      <div class="ai-layer">
+        <div class="lid">Capa 4 · Predicción</div>
+        <h5>Modelos predictivos</h5>
+        <p>Predice qué estudiantes están en riesgo de evasión, qué temas generarán más dudas la próxima clase. Alerta proactiva al docente.</p>
+        <div class="tools">
+          <span class="tag">Series temporales</span>
+          <span class="tag">Cohort analysis</span>
+        </div>
+      </div>
+
+      <div class="ai-layer">
+        <div class="lid">Capa 5 · Visualización</div>
+        <h5>Dashboard inteligente</h5>
+        <p>Agrega métricas de uso, satisfacción e integridad académica. Genera reportes automáticos para docente, coordinación y decanatura.</p>
+        <div class="tools">
+          <span class="tag">Metabase</span>
+          <span class="tag">Looker</span>
+          <span class="tag">Alertas automáticas</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY EMOCIONAL ============ -->
+<section class="emo-section">
+  <div class="section-num">06 · Journey emocional del estudiante</div>
+  <h2 style="font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-0.03em;margin-bottom:28px">
+    Cómo se <em style="font-style:italic;color:var(--rust);font-weight:300">siente</em> el estudiante en cada etapa.
+  </h2>
+  <p class="section-lead">
+    Pine y Gilmore (1999) lo dicen claro: el valor del servicio reside en la emoción que produce. Este gráfico muestra la curva proyectada del estudiante a través de las 8 etapas, los valles son las oportunidades de diseño, los picos son la propuesta de valor cumpliéndose.
+  </p>
+
+  <div class="emo-chart">
+    <div class="emo-svg-wrap">
+      <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" aria-label="Curva emocional del estudiante a lo largo del journey">
+        <defs>
+          <linearGradient id="emoGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b1361e" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#b1361e" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Y axis labels -->
+        <text x="20" y="40" class="emo-axes-label">😊 Entusiasmo</text>
+        <text x="20" y="170" class="emo-axes-label">😐 Neutro</text>
+        <text x="20" y="290" class="emo-axes-label">😟 Frustración</text>
+
+        <!-- Horizontal guides -->
+        <line x1="140" y1="45" x2="860" y2="45" stroke="#0e1014" stroke-width="0.5" stroke-dasharray="2,4" opacity="0.2"/>
+        <line x1="140" y1="165" x2="860" y2="165" stroke="#0e1014" stroke-width="1" opacity="0.3"/>
+        <line x1="140" y1="285" x2="860" y2="285" stroke="#0e1014" stroke-width="0.5" stroke-dasharray="2,4" opacity="0.2"/>
+
+        <!-- Phase dividers -->
+        <line x1="410" y1="20" x2="410" y2="310" stroke="#1f4d4a" stroke-width="1" opacity="0.3" stroke-dasharray="3,3"/>
+        <line x1="680" y1="20" x2="680" y2="310" stroke="#b1361e" stroke-width="1" opacity="0.3" stroke-dasharray="3,3"/>
+
+        <text x="275" y="20" text-anchor="middle" class="emo-step" fill="#1f4d4a" font-weight="700">FASE · ANTES</text>
+        <text x="545" y="20" text-anchor="middle" class="emo-step" fill="#b1361e" font-weight="700">FASE · DURANTE</text>
+        <text x="770" y="20" text-anchor="middle" class="emo-step" fill="#4a1f3a" font-weight="700">FASE · DESPUÉS</text>
+
+        <!-- Emotion curve (area + line) -->
+        <!-- Points (x = 140 + i*90, y = emotion) -->
+        <!-- 01 Descubrimiento: curioso = 130 -->
+        <!-- 02 Onboarding: ansioso = 200 -->
+        <!-- 03 Planteamiento: incómodo = 230 -->
+        <!-- 04 Diálogo: confundido = 220 -->
+        <!-- 05 Construcción: aha = 90 -->
+        <!-- 06 Cierre: satisfacción = 75 -->
+        <!-- 07 Seguimiento: orgullo = 95 -->
+        <!-- 08 Evaluación: satisfacción = 110 -->
+
+        <path class="emo-area" d="M 140 130 Q 185 165 230 200 T 320 230 T 410 220 T 500 90 T 590 75 T 680 95 T 770 110 L 770 285 L 140 285 Z"/>
+        <path class="emo-line" d="M 140 130 Q 185 165 230 200 T 320 230 T 410 220 T 500 90 T 590 75 T 680 95 T 770 110"/>
+
+        <!-- Points -->
+        <circle cx="140" cy="130" r="7" class="emo-dot"/>
+        <circle cx="230" cy="200" r="7" class="emo-dot"/>
+        <circle cx="320" cy="230" r="7" class="emo-dot"/>
+        <circle cx="410" cy="220" r="7" class="emo-dot"/>
+        <circle cx="500" cy="90" r="7" class="emo-dot" fill="#2d6b67"/>
+        <circle cx="590" cy="75" r="7" class="emo-dot" fill="#2d6b67"/>
+        <circle cx="680" cy="95" r="7" class="emo-dot"/>
+        <circle cx="770" cy="110" r="7" class="emo-dot"/>
+
+        <!-- Labels above points -->
+        <text x="140" y="115" text-anchor="middle" class="emo-label">Curioso</text>
+        <text x="230" y="185" text-anchor="middle" class="emo-label">Ansioso</text>
+        <text x="320" y="215" text-anchor="middle" class="emo-label">Incómodo</text>
+        <text x="410" y="205" text-anchor="middle" class="emo-label">Dudando</text>
+        <text x="500" y="75" text-anchor="middle" class="emo-label" fill="#2d6b67" font-weight="700">¡Aha!</text>
+        <text x="590" y="60" text-anchor="middle" class="emo-label" fill="#2d6b67" font-weight="700">Logro</text>
+        <text x="680" y="80" text-anchor="middle" class="emo-label">Visto</text>
+        <text x="770" y="95" text-anchor="middle" class="emo-label">Cierre</text>
+
+        <!-- Etapa labels below -->
+        <text x="140" y="305" text-anchor="middle" class="emo-step">01 Descubre</text>
+        <text x="230" y="305" text-anchor="middle" class="emo-step">02 Ingresa</text>
+        <text x="320" y="305" text-anchor="middle" class="emo-step">03 Plantea</text>
+        <text x="410" y="305" text-anchor="middle" class="emo-step">04 Dialoga</text>
+        <text x="500" y="305" text-anchor="middle" class="emo-step">05 Construye</text>
+        <text x="590" y="305" text-anchor="middle" class="emo-step">06 Cierra</text>
+        <text x="680" y="305" text-anchor="middle" class="emo-step">07 Recibe FB</text>
+        <text x="770" y="305" text-anchor="middle" class="emo-step">08 Evalúa</text>
+      </svg>
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--muted);font-family:var(--f-mono);line-height:1.5">
+      Lectura clave: el <strong style="color:var(--rust)">valle entre etapas 03-04</strong> es el momento de mayor riesgo de abandono · corresponde a las fallas F2, F3 y F6. La <strong style="color:var(--good)">cresta en etapas 05-06</strong> es el cumplimiento de la propuesta de valor: el "aha" pedagógico y el cierre metacognitivo.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 07 KPI ============ -->
+<section class="kpi-section" id="kpi">
+  <div class="section-num">07 · Métricas del servicio</div>
+  <h2 style="font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-0.03em;margin-bottom:28px">
+    Cómo sabemos que el servicio <em style="font-style:italic;color:var(--rust);font-weight:300">funciona.</em>
+  </h2>
+  <p class="section-lead">
+    Un Service Blueprint sin métricas es solo diagrama. Estos son los indicadores clave para evaluar las cuatro dimensiones del servicio: adopción, calidad pedagógica, integridad académica y carga docente.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi" data-c="1">
+      <div class="val">≥70<small>%</small></div>
+      <div class="lbl">Adopción</div>
+      <div class="desc">Estudiantes piloto que usan Tomás al menos 1 vez por semana.</div>
+    </div>
+    <div class="kpi" data-c="2">
+      <div class="val">≥4.2<small>/5</small></div>
+      <div class="lbl">Satisfacción</div>
+      <div class="desc">Encuesta de cierre · pregunta "¿Tomás te ayudó a entender mejor?".</div>
+    </div>
+    <div class="kpi" data-c="3">
+      <div class="val">≥60<small>%</small></div>
+      <div class="lbl">Bitácora cualitativa</div>
+      <div class="desc">Bitácoras que evidencian cambio en el razonamiento del estudiante.</div>
+    </div>
+    <div class="kpi" data-c="4">
+      <div class="val">−30<small>%</small></div>
+      <div class="lbl">Plagio detectado</div>
+      <div class="desc">Reducción frente al baseline pre-Tomás reportado por el docente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 REFERENCIAS BIBLIOGRÁFICAS ============ -->
+<section class="refs-section" id="referencias">
+  <div class="section-num">08 · Referencias bibliográficas</div>
+  <h2 style="font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-0.03em;margin-bottom:28px">
+    Bibliografía <em style="font-style:italic;color:var(--rust);font-weight:300"></em>
+  </h2>
+
+  <div class="refs-intro">
+    <p class="section-lead" style="margin-bottom:0">
+      Este Service Blueprint apoya su argumentación en literatura académica fundacional sobre diseño de servicios (Shostack), economía de la experiencia (Pine &amp; Gilmore), taxonomía cognitiva (Anderson &amp; Krathwohl), y en marcos contemporáneos sobre integridad académica e IA generativa en educación superior.
+    </p>
+    
+    </div>
+  </div>
+
+  <!-- Categoría 1: Fundacionales -->
+  <div class="refs-cat" data-c="1">
+    <div class="refs-cat-title">Fundacionales · Diseño de servicios y experiencia</div>
+    <ul class="refs-list">
+
+      <li class="ref-item" data-pri="core">
+        <span class="ref-tag">Núcleo</span>
+        <div class="ref-author">Shostack, G. L.</div>
+        <div class="ref-year">1977</div>
+        <div class="ref-title">Breaking free from product marketing.</div>
+        <div class="ref-source">
+          <em>Journal of Marketing</em>, 41(2), 73-80.
+          <a href="https://doi.org/10.1177/002224297704100219" target="_blank" rel="noopener">https://doi.org/10.1177/002224297704100219</a>
+        </div>
+      </li>
+
+      <li class="ref-item" data-pri="core">
+        <span class="ref-tag">Núcleo</span>
+        <div class="ref-author">Shostack, G. L.</div>
+        <div class="ref-year">1984</div>
+        <div class="ref-title">Designing services that deliver.</div>
+        <div class="ref-source">
+          <em>Harvard Business Review</em>, 62(1), 133-139.
+          <a href="https://hbr.org/1984/01/designing-services-that-deliver" target="_blank" rel="noopener">https://hbr.org/1984/01/designing-services-that-deliver</a>
+        </div>
+      </li>
+
+      <li class="ref-item" data-pri="core">
+        <span class="ref-tag">Núcleo</span>
+        <div class="ref-author">Pine, B. J., &amp; Gilmore, J. H.</div>
+        <div class="ref-year">1999</div>
+        <div class="ref-title">The experience economy: Work is theatre &amp; every business a stage.</div>
+        <div class="ref-source">Harvard Business School Press. (pp. 271-296).</div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Comunicación</span>
+        <div class="ref-author">Watzlawick, P., Beavin, J. H., &amp; Jackson, D. D.</div>
+        <div class="ref-year">2011</div>
+        <div class="ref-title">Pragmatics of human communication: A study of interactional patterns, pathologies, and paradoxes.</div>
+        <div class="ref-source">W. W. Norton &amp; Company.</div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Service design</span>
+        <div class="ref-author">Stickdorn, M., Hormess, M. E., Lawrence, A., &amp; Schneider, J.</div>
+        <div class="ref-year">2018</div>
+        <div class="ref-title">This is service design doing: Applying service design thinking in the real world.</div>
+        <div class="ref-source">O'Reilly Media.</div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Blueprint</span>
+        <div class="ref-author">Bitner, M. J., Ostrom, A. L., &amp; Morgan, F. N.</div>
+        <div class="ref-year">2008</div>
+        <div class="ref-title">Service blueprinting: A practical technique for service innovation.</div>
+        <div class="ref-source">
+          <em>California Management Review</em>, 50(3), 66-94.
+          <a href="https://doi.org/10.2307/41166446" target="_blank" rel="noopener">https://doi.org/10.2307/41166446</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- Categoría 2: Pedagógicas -->
+  <div class="refs-cat" data-c="2">
+    <div class="refs-cat-title">Pedagógicas · Taxonomía cognitiva y metacognición</div>
+    <ul class="refs-list">
+
+      <li class="ref-item" data-pri="core">
+        <span class="ref-tag">Núcleo</span>
+        <div class="ref-author">Anderson, L. W., &amp; Krathwohl, D. R.</div>
+        <div class="ref-year">2001</div>
+        <div class="ref-title">A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives.</div>
+        <div class="ref-source">Longman.</div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Metacognición</span>
+        <div class="ref-author">Flavell, J. H.</div>
+        <div class="ref-year">1979</div>
+        <div class="ref-title">Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry.</div>
+        <div class="ref-source">
+          <em>American Psychologist</em>, 34(10), 906-911.
+          <a href="https://doi.org/10.1037/0003-066X.34.10.906" target="_blank" rel="noopener">https://doi.org/10.1037/0003-066X.34.10.906</a>
+        </div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Aprendizaje</span>
+        <div class="ref-author">Vygotsky, L. S.</div>
+        <div class="ref-year">1978</div>
+        <div class="ref-title">Mind in society: The development of higher psychological processes.</div>
+        <div class="ref-source">Harvard University Press.</div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Diseño educativo</span>
+        <div class="ref-author">Eduteka</div>
+        <div class="ref-year">2023</div>
+        <div class="ref-title">La taxonomía de Bloom y sus actualizaciones.</div>
+        <div class="ref-source">
+          Universidad Icesi.
+          <a href="https://eduteka.icesi.edu.co/articulos/TaxonomiaBloomCuadro" target="_blank" rel="noopener">eduteka.icesi.edu.co/articulos/TaxonomiaBloomCuadro</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- Categoría 3: Contextuales -->
+  <div class="refs-cat" data-c="3">
+    <div class="refs-cat-title">Contextuales · IA en educación superior</div>
+    <ul class="refs-list">
+
+      <li class="ref-item" data-pri="ai">
+        <span class="ref-tag">UNESCO</span>
+        <div class="ref-author">UNESCO</div>
+        <div class="ref-year">2023</div>
+        <div class="ref-title">Guidance for generative AI in education and research.</div>
+        <div class="ref-source">
+          United Nations Educational, Scientific and Cultural Organization.
+          <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" target="_blank" rel="noopener">unesdoc.unesco.org</a>
+        </div>
+      </li>
+
+      <li class="ref-item" data-pri="ai">
+        <span class="ref-tag">Integridad</span>
+        <div class="ref-author">Cotton, D. R. E., Cotton, P. A., &amp; Shipway, J. R.</div>
+        <div class="ref-year">2024</div>
+        <div class="ref-title">Chatting and cheating: Ensuring academic integrity in the era of ChatGPT.</div>
+        <div class="ref-source">
+          <em>Innovations in Education and Teaching International</em>, 61(2), 228-239.
+          <a href="https://doi.org/10.1080/14703297.2023.2190148" target="_blank" rel="noopener">https://doi.org/10.1080/14703297.2023.2190148</a>
+        </div>
+      </li>
+
+      <li class="ref-item" data-pri="ai">
+        <span class="ref-tag">Encuesta global</span>
+        <div class="ref-author">Digital Education Council</div>
+        <div class="ref-year">2024</div>
+        <div class="ref-title">Global AI Student Survey 2024.</div>
+        <div class="ref-source">
+          <a href="https://www.digitaleducationcouncil.com/post/digital-education-council-global-ai-student-survey-2024" target="_blank" rel="noopener">digitaleducationcouncil.com</a>
+        </div>
+      </li>
+
+      <li class="ref-item" data-pri="ai">
+        <span class="ref-tag">Encuesta España</span>
+        <div class="ref-author">Fundación CYD</div>
+        <div class="ref-year">2025</div>
+        <div class="ref-title">Uso de la inteligencia artificial generativa entre estudiantes universitarios.</div>
+        <div class="ref-source">
+          Fundación Conocimiento y Desarrollo.
+          <a href="https://www.fundacioncyd.org" target="_blank" rel="noopener">fundacioncyd.org</a>
+        </div>
+      </li>
+
+      <li class="ref-item" data-pri="ai">
+        <span class="ref-tag">Encuesta</span>
+        <div class="ref-author">GoStudent</div>
+        <div class="ref-year">2025</div>
+        <div class="ref-title">El futuro de la educación: Informe global sobre IA y aprendizaje.</div>
+        <div class="ref-source">
+          <a href="https://www.gostudent.org" target="_blank" rel="noopener">gostudent.org</a>
+        </div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">SNIES</span>
+        <div class="ref-author">Ministerio de Educación Nacional</div>
+        <div class="ref-year">2023</div>
+        <div class="ref-title">Sistema Nacional de Información de la Educación Superior (SNIES) · Estadísticas de matrícula 2023.</div>
+        <div class="ref-source">
+          República de Colombia.
+          <a href="https://snies.mineducacion.gov.co" target="_blank" rel="noopener">snies.mineducacion.gov.co</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- Categoría 4: Técnicas y metodológicas -->
+  <div class="refs-cat" data-c="4">
+    <div class="refs-cat-title">Técnicas y metodológicas · Diseño con IA</div>
+    <ul class="refs-list">
+
+      <li class="ref-item">
+        <span class="ref-tag">Lean Startup</span>
+        <div class="ref-author">Ries, E.</div>
+        <div class="ref-year">2011</div>
+        <div class="ref-title">The lean startup: How today's entrepreneurs use continuous innovation to create radically successful businesses.</div>
+        <div class="ref-source">Crown Business.</div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Doble Diamante</span>
+        <div class="ref-author">Design Council</div>
+        <div class="ref-year">2019</div>
+        <div class="ref-title">Framework for Innovation: Design Council's evolved Double Diamond.</div>
+        <div class="ref-source">
+          <a href="https://www.designcouncil.org.uk/our-work/news-opinion/double-diamond-universally-accepted-depiction-design-process" target="_blank" rel="noopener">designcouncil.org.uk</a>
+        </div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Innovación</span>
+        <div class="ref-author">Álvarez, L., &amp; Morales, M.</div>
+        <div class="ref-year">2021</div>
+        <div class="ref-title">Metodologías de diseño para la innovación y su relación con la competitividad empresarial.</div>
+        <div class="ref-source">
+          <em>Panorama Económico</em>, 29(2), 90-115.
+        </div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Economía azul</span>
+        <div class="ref-author">Pauli, G.</div>
+        <div class="ref-year">2010</div>
+        <div class="ref-title">The blue economy: 10 years, 100 innovations, 100 million jobs.</div>
+        <div class="ref-source">Paradigm Publications.</div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">IA creativa</span>
+        <div class="ref-author">Manovich, L.</div>
+        <div class="ref-year">2024</div>
+        <div class="ref-title">Artificial aesthetics: Generative AI, art and visual media.</div>
+        <div class="ref-source">
+          manovich.net.
+          <a href="http://manovich.net" target="_blank" rel="noopener">manovich.net</a>
+        </div>
+      </li>
+
+      <li class="ref-item">
+        <span class="ref-tag">Habeas Data</span>
+        <div class="ref-author">Congreso de la República de Colombia</div>
+        <div class="ref-year">2012</div>
+        <div class="ref-title">Ley 1581 de 2012 · Protección de datos personales.</div>
+        <div class="ref-source">
+          Diario Oficial No. 48.587.
+          <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981" target="_blank" rel="noopener">funcionpublica.gov.co</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand">Tomás <em>24/7</em></div>
+      <p style="margin-top:10px">Felix Enrique Parra Jiménez · 2026</p>
+    </div>
+    
+    <div>
+      <h6>Trabajo final</h6>
+      <ul>
+        <li>Unidad 02 · Service Blueprint </li>
+        <li>Autor: Felix Enrique Parra Jiménez</li>
+        <li>Caso: Santoto Bogotá · Facultad de Diseño Gráfico</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026</span>
+    <span>IA: Inicia tú, acompañamos nosotros.</span>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+    <h4 id="modalTitle"></h4>
+    <div class="modal-where" id="modalWhere"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============ DATA: FALLAS ============
+const FAILS = {
+  1: {
+    title: "El estudiante nunca se entera del servicio.",
+    where: "Etapa 01 · Descubrimiento · Acción del usuario",
+    desc: "El docente menciona Tomás una vez al inicio del semestre y queda olvidado. Resultado: baja adopción y el estudiante sigue usando ChatGPT abierto.",
+    fix: "Campaña de lanzamiento coordinada: afiches, mención obligatoria en syllabus, video del docente, redes de la Facultad y testimonio de par estudiante en la segunda semana."
+  },
+  2: {
+    title: "El estudiante intenta usar Tomás como ChatGPT.",
+    where: "Etapa 03 · Planteamiento · Acción del usuario",
+    desc: "\"Haz la pieza editorial por mí.\" Si Tomás cede una sola vez, se rompe la propuesta de valor.",
+    fix: "System prompt socrático no negociable + capa de validación que detecta peticiones de \"hazlo por mí\" y las reformula en preguntas."
+  },
+  3: {
+    title: "El estudiante abandona a la tercera pregunta.",
+    where: "Etapa 05 · Construcción · Acción del usuario",
+    desc: "El diálogo socrático exige esfuerzo. Si Tomás pregunta de más, el estudiante cierra y vuelve a ChatGPT.",
+    fix: "Calibración del tono vía A/B testing: máximo 3 preguntas seguidas, refuerzo positivo, opción \"necesito un ejemplo\" y modo \"pista\" tras 5 min de silencio."
+  },
+  4: {
+    title: "La bitácora se llena con copia-pega o \"ok\".",
+    where: "Etapa 06 · Cierre metacognitivo · Acción del usuario",
+    desc: "Si la bitácora es percibida como burocracia, pierde valor pedagógico.",
+    fix: "Bitácora contextual: Tomás cita un fragmento del diálogo y pregunta sobre él (\"hace 4 mensajes dijiste X · ¿lo sigues pensando igual?\")."
+  },
+  5: {
+    title: "SSO falla o el estudiante no aparece en lista.",
+    where: "Etapa 02 · Onboarding · Frontstage",
+    desc: "Lista piloto desactualizada vs SAC USTA. Error, abandono.",
+    fix: "Sincronización diaria automática con SAC USTA + canal de respaldo: enlace temporal por correo institucional dentro de 4 horas."
+  },
+  6: {
+    title: "Tomás alucina o cita material que no es del docente.",
+    where: "Etapa 05 · Diálogo socrático · Frontstage",
+    desc: "La IA puede inventar referencias o desviarse del corpus pedagógico.",
+    fix: "RAG estricto con citación obligatoria + frase honesta cuando no hay respaldo + revisión humana de 20 diálogos aleatorios por semana."
+  },
+  7: {
+    title: "Los datos del estudiante terminan en proveedor externo.",
+    where: "Etapa 02 · Provisionamiento · Backstage",
+    desc: "Habeas Data (Ley 1581/2012) y políticas USTA exigen control. Riesgo legal y reputacional.",
+    fix: "Contrato Zero Data Retention + anonimización antes de envío + servidor relay institucional + consentimiento informado en onboarding."
+  },
+  8: {
+    title: "El dashboard se siente \"vigilancia\" al estudiante.",
+    where: "Etapa 06 · Bitácoras · Backstage",
+    desc: "Si el estudiante percibe que el docente lee literalmente sus conversaciones, deja de usar o se autocensura.",
+    fix: "Dashboard agregado por defecto (sin nombres, sin literalidades): solo tendencias y momentos de aha. Logs detallados cifrados con acceso bajo autorización."
+  }
+};
+
+// ============ MODAL HANDLER ============
+const backdrop = document.getElementById('modalBackdrop');
+const mTitle = document.getElementById('modalTitle');
+const mWhere = document.getElementById('modalWhere');
+const mBody = document.getElementById('modalBody');
+const mClose = document.getElementById('modalClose');
+
+function openFail(n){
+  const f = FAILS[n];
+  if(!f) return;
+  mTitle.textContent = f.title;
+  mWhere.textContent = f.where;
+  mBody.innerHTML = `
+    <p><strong>Riesgo:</strong> ${f.desc}</p>
+    <div class="modal-fix">
+      <p><strong>Solución →</strong> ${f.fix}</p>
+    </div>
+  `;
+  backdrop.classList.add('open');
+}
+function closeModal(){
+  backdrop.classList.remove('open');
+}
+mClose.addEventListener('click', closeModal);
+backdrop.addEventListener('click', (e)=>{ if(e.target===backdrop) closeModal(); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+document.querySelectorAll('.pin').forEach(p=>{
+  p.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const n = p.dataset.fail;
+    openFail(n);
+  });
+  // Tooltip preview
+  const n = p.dataset.fail;
+  const f = FAILS[n];
+  if(f){
+    p.setAttribute('title', `Falla ${n}: ${f.title}`);
+  }
+});
+
+// ============ BLUEPRINT FILTERS ============
+const filterBtns = document.querySelectorAll('.bp-btn');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    const rows = {
+      evidence: document.querySelectorAll('.row-evidence'),
+      user: document.querySelectorAll('.row-user'),
+      frontstage: document.querySelectorAll('.row-frontstage'),
+      backstage: document.querySelectorAll('.row-backstage'),
+      support: document.querySelectorAll('.row-support')
+    };
+    const showAll = ()=>{
+      Object.values(rows).flat().forEach(()=>{});
+      document.querySelectorAll('.bp-cell, .bp-row-label').forEach(c=>{
+        c.style.display='';
+      });
+      document.querySelectorAll('.bp-cell.has-pain').forEach(c=>c.style.outline='');
+    };
+    showAll();
+    if(f==='user'){
+      document.querySelectorAll('.bp-cell:not(.row-user), .bp-row-label:not(.row-user)').forEach(c=>{
+        if(!c.classList.contains('row-user')) c.style.opacity='0.25';
+      });
+    } else if(f==='back'){
+      document.querySelectorAll('.bp-cell, .bp-row-label').forEach(c=>{
+        if(!c.classList.contains('row-backstage') && !c.classList.contains('row-support')){
+          c.style.opacity='0.25';
+        } else {
+          c.style.opacity='1';
+        }
+      });
+    } else if(f==='fails'){
+      document.querySelectorAll('.bp-cell').forEach(c=>{
+        if(c.classList.contains('has-pain')){
+          c.style.outline = '2px solid var(--warn)';
+          c.style.opacity = '1';
+        } else {
+          c.style.opacity = '0.35';
+        }
+      });
+    } else {
+      document.querySelectorAll('.bp-cell, .bp-row-label').forEach(c=>{
+        c.style.opacity='1';
+        c.style.outline='';
+      });
+    }
+  });
+});
+
+// Set "Todo" as active by default
+document.querySelector('.bp-btn[data-filter="all"]').classList.add('active');
+
+// ============ FADE-IN ON SCROLL ============
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.section, .fixes-section, .ai-section, .emo-section, .kpi-section, .refs-section').forEach(s=>{
+  s.classList.add('fade-in');
+  observer.observe(s);
+});
+
+</script>
+</body>
+</html>
